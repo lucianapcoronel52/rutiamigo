@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#030915" />
+    <meta
+      name="description"
+      content="Rutinas visuales con temporizador, mascota y recompensas para niños."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RutiAmigo" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>RutiAmigo</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-live="polite">
+      <section class="top-bar">
+        <button class="icon-button" id="backButton" type="button" aria-label="Volver">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+        <div>
+          <p class="eyebrow" id="screenEyebrow">Misiones</p>
+          <h1 id="screenTitle">RutiAmigo</h1>
+        </div>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Ajustes de adulto">
+          <span aria-hidden="true">&#9881;</span>
+        </button>
+      </section>
+
+      <section class="screen active game-dashboard" id="homeScreen">
+        <div class="phone-status" aria-hidden="true">
+          <strong>4:12</strong>
+          <span>▮▮▮ ))) ▱</span>
+        </div>
+
+        <header class="hero-header">
+          <div class="profile-avatar" aria-label="Avatar gamer" role="img">
+            <span class="avatar-glow"></span>
+            <span class="avatar-hair"></span>
+            <span class="avatar-face"></span>
+            <span class="avatar-headphones"></span>
+            <span class="avatar-hoodie"></span>
+          </div>
+          <div class="hero-copy">
+            <h2>¡Hola, Cam campeón! 👊🔥</h2>
+            <p>Listo para lograr tus misiones 🚀</p>
+          </div>
+          <button class="parent-button" id="parentButton" type="button">
+            <span aria-hidden="true">▣</span>
+            Padres
+          </button>
+        </header>
+
+        <section class="stats-grid" aria-label="Resumen del jugador">
+          <article class="stat-card level-card">
+            <span class="xp-badge" aria-hidden="true">XP</span>
+            <div>
+              <small>Nivel</small>
+              <strong id="playerLevel">1</strong>
+              <i><b id="levelProgress"></b></i>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-emoji" aria-hidden="true">★</span>
+            <div>
+              <strong id="todayStars">0</strong>
+              <small>Estrellas</small>
+            </div>
+          </article>
+          <article class="stat-card streak-stat">
+            <span class="stat-emoji" aria-hidden="true">●</span>
+            <div>
+              <strong id="homeStreak">0</strong>
+              <small>Días de racha</small>
+            </div>
+          </article>
+        </section>
+
+        <article class="main-mission-card">
+          <p class="section-kicker">◎ Tu misión actual</p>
+          <h2>Sigue así, campeón</h2>
+          <div class="mission-stage">
+            <div class="fox-companion" aria-label="Mascota azul gamer" role="img">
+              <span class="fox-ear left"></span>
+              <span class="fox-ear right"></span>
+              <span class="fox-head">
+                <i></i>
+                <i></i>
+                <b></b>
+              </span>
+              <span class="fox-body"></span>
+              <span class="fox-tail"></span>
+            </div>
+            <div class="current-task-panel">
+              <div class="task-ring">
+                <span id="missionIcon">◌</span>
+              </div>
+              <div class="mission-copy">
+                <h3 id="missionTitle">Lavarse los dientes</h3>
+                <p>
+                  <span id="missionPoints">+10 ★</span>
+                  <span>|</span>
+                  <span id="missionTime">2 min</span>
+                </p>
+              </div>
+              <button class="primary-action mission-action" id="startRoutineButton" type="button">
+                <span aria-hidden="true">◎</span>
+                Marcar como completada
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <section class="focus-grid">
+          <article class="progress-card">
+            <h2>Progreso de hoy</h2>
+            <div class="progress-content">
+              <div class="progress-gauge">
+                <span id="homeProgressPercent">0%</span>
+              </div>
+              <div class="progress-legend">
+                <p><span class="dot done"></span>Completadas <strong id="doneCount">0</strong></p>
+                <p><span class="dot pending"></span>Pendientes <strong id="pendingCount">0</strong></p>
+                <p><span class="dot left"></span>Restantes <strong id="leftCount">0</strong></p>
+              </div>
+            </div>
+            <p id="homeTaskSummary">0 / 0 tareas</p>
+            <div class="futuristic-progress" aria-hidden="true">
+              <span id="homeProgressBar"></span>
+            </div>
+          </article>
+
+          <article class="power-card">
+            <span aria-hidden="true">ϟ</span>
+            <h2>Cada paso te hace más fuerte.</h2>
+            <strong>Tú puedes 💪</strong>
+          </article>
+        </section>
+
+        <section class="daily-routines">
+          <div class="section-heading">
+            <h2>▣ Misiones del día</h2>
+            <button id="quickMissionsButton" type="button">Ver todas ›</button>
+          </div>
+          <div class="home-routine-list" id="homeRoutineList"></div>
+        </section>
+
+        <section class="companion-panel">
+          <div class="home-badge" aria-hidden="true">⌂</div>
+          <div>
+            <p>Tu compañero ♛</p>
+            <h2>Pompon [LVL 1]</h2>
+            <div class="companion-xp">
+              <span></span>
+            </div>
+          </div>
+          <strong id="totalPoints">0 / 100 XP</strong>
+          <div class="mini-fox" aria-hidden="true">
+            <span></span>
+          </div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Navegacion principal">
+          <button class="nav-item active" id="navHomeButton" type="button">
+            <span aria-hidden="true">⌂</span>
+            Inicio
+          </button>
+          <button class="nav-item" id="navMissionsButton" type="button">
+            <span aria-hidden="true">◎</span>
+            Misiones
+          </button>
+          <button class="nav-item mascot-tab" id="navPetButton" type="button">
+            <span aria-hidden="true">●</span>
+            Mascota
+          </button>
+          <button class="nav-item" id="navRewardsButton" type="button">
+            <span aria-hidden="true">▤</span>
+            Botín
+          </button>
+          <button class="nav-item" id="navProfileButton" type="button">
+            <span aria-hidden="true">♙</span>
+            Perfil
+          </button>
+        </nav>
+      </section>
+
+      <section class="screen" id="routineScreen">
+        <div class="routine-grid" id="routineGrid"></div>
+      </section>
+
+      <section class="screen" id="stepsScreen">
+        <div class="routine-summary">
+          <div>
+            <p class="eyebrow">Ahora</p>
+            <h2 id="activeRoutineName">Rutina</h2>
+          </div>
+          <div class="pill" id="routinePoints">+0 pts</div>
+        </div>
+        <div class="step-list" id="stepList"></div>
+        <button class="primary-action" id="beginStepsButton" type="button">
+          <span aria-hidden="true">▶</span>
+          Ir al paso actual
+        </button>
+      </section>
+
+      <section class="screen task-screen" id="taskScreen">
+        <div class="task-progress">
+          <span id="taskCounter">Paso 1 de 4</span>
+          <span id="taskReward">+5 pts</span>
+        </div>
+
+        <div class="task-visual">
+          <div class="task-icon" id="taskIcon" aria-hidden="true">☀</div>
+          <div class="timer-wrap" aria-label="Temporizador visual">
+            <svg class="timer-ring" viewBox="0 0 120 120" role="img">
+              <circle class="timer-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="timer-progress" id="timerProgress" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <span id="timerText">2:00</span>
+          </div>
+        </div>
+
+        <h2 id="taskTitle">Tarea</h2>
+        <p class="task-hint" id="taskHint">Una cosa por vez.</p>
+
+        <div class="task-actions">
+          <button class="secondary-action" id="helpButton" type="button">
+            <span aria-hidden="true">?</span>
+            Ayuda
+          </button>
+          <button class="secondary-action" id="pauseButton" type="button">
+            <span aria-hidden="true">Ⅱ</span>
+            Pausa
+          </button>
+          <button class="primary-action" id="doneButton" type="button">
+            <span aria-hidden="true">✓</span>
+            Listo
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" id="rewardScreen">
+        <div class="reward-burst">
+          <div class="star" aria-hidden="true">★</div>
+          <div class="mascot happy" aria-label="Mimo esta feliz" role="img">
+            <div class="mascot-ear left"></div>
+            <div class="mascot-ear right"></div>
+            <div class="mascot-face">
+              <span class="eye"></span>
+              <span class="eye"></span>
+              <span class="smile"></span>
+            </div>
+          </div>
+        </div>
+        <h2 id="rewardTitle">¡Buen trabajo!</h2>
+        <p id="rewardText">Ganaste una estrella.</p>
+        <button class="primary-action" id="continueButton" type="button">
+          <span aria-hidden="true">▶</span>
+          Continuar
+        </button>
+      </section>
+
+      <section class="screen" id="progressScreen">
+        <div class="complete-panel">
+          <div class="star-row" id="finalStars"></div>
+          <h2>Rutina terminada</h2>
+          <p id="finalSummary">Sumaste puntos y estrellas.</p>
+        </div>
+        <button class="primary-action" id="goStoreButton" type="button">
+          <span aria-hidden="true">★</span>
+          Ver recompensas
+        </button>
+        <button class="secondary-action wide" id="homeButton" type="button">
+          <span aria-hidden="true">⌂</span>
+          Inicio
+        </button>
+      </section>
+
+      <section class="screen" id="storeScreen">
+        <div class="store-balance">
+          <span id="storePoints">0</span>
+          <span>puntos disponibles</span>
+        </div>
+        <div class="reward-list" id="rewardList"></div>
+      </section>
+
+      <section class="screen pet-screen" id="petScreen">
+        <article class="pet-hero-card">
+          <div class="pet-stage">
+            <div class="pet-avatar" id="petAvatar" aria-label="Mascota virtual Pompon" role="img">
+              <span class="pet-accessory" id="petAccessory"></span>
+              <span class="pet-ear left"></span>
+              <span class="pet-ear right"></span>
+              <span class="pet-head">
+                <i></i>
+                <i></i>
+                <b></b>
+              </span>
+              <span class="pet-body"></span>
+              <span class="pet-tail"></span>
+            </div>
+          </div>
+          <div class="pet-copy">
+            <p id="petMood">Feliz por tu progreso</p>
+            <h2 id="petName">Pompon</h2>
+            <div class="pet-level-row">
+              <span id="petLevel">Nivel 1</span>
+              <strong id="petStageName">Explorador</strong>
+            </div>
+          </div>
+          <div class="pet-xp-bar" aria-label="Experiencia de la mascota">
+            <span id="petXpBar"></span>
+          </div>
+          <p class="pet-xp-text" id="petXpText">0 / 50 XP</p>
+        </article>
+
+        <section class="pet-status-grid">
+          <article>
+            <span class="dot done"></span>
+            <strong id="petCompleted">0</strong>
+            <p>Tareas</p>
+          </article>
+          <article>
+            <span class="dot pending"></span>
+            <strong id="petPoints">0</strong>
+            <p>Puntos</p>
+          </article>
+          <article>
+            <span class="dot left"></span>
+            <strong id="petUnlocked">0</strong>
+            <p>Accesorios</p>
+          </article>
+        </section>
+
+        <section class="pet-section">
+          <div class="section-heading">
+            <h2>Evolución</h2>
+            <p id="petNextLevel">Próximo nivel</p>
+          </div>
+          <div class="evolution-list" id="evolutionList"></div>
+        </section>
+
+        <section class="pet-section">
+          <div class="section-heading">
+            <h2>Accesorios</h2>
+            <p>Sin distracciones</p>
+          </div>
+          <div class="accessory-grid" id="accessoryGrid"></div>
+        </section>
+      </section>
+
+      <section class="screen" id="adultScreen">
+        <div class="quiet-panel">
+          <h2>Panel adulto</h2>
+          <p>Edita la ayuda sin sumar pantallas para el niño.</p>
+        </div>
+
+        <button class="primary-action wide install-button" id="installAppButton" type="button">
+          <span aria-hidden="true">⤓</span>
+          Instalar aplicación
+        </button>
+
+        <label class="toggle-row">
+          <span>Sonidos de recompensa</span>
+          <input id="soundToggle" type="checkbox" checked />
+        </label>
+
+        <label class="field">
+          <span>Nombre del niño</span>
+          <input id="childNameInput" type="text" maxlength="18" value="Santi" />
+        </label>
+
+        <div class="routine-editor" id="routineEditor"></div>
+      </section>
+    </main>
+
+    <div class="install-banner" id="installBanner" hidden>
+      <div class="install-copy">
+        <strong>Instalar RutiAmigo</strong>
+        <small>Acceso rápido desde tu pantalla de inicio</small>
+      </div>
+      <div class="install-actions">
+        <button class="secondary-action" id="installDismissButton" type="button">Ahora no</button>
+        <button class="primary-action" id="installAcceptButton" type="button">Instalar</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
